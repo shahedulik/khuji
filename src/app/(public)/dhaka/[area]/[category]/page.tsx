@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { searchBusinesses } from "@/modules/directory/service";
-import { DhakaMapView } from "@/components/DhakaMapView";
-import { AreaSearchControls } from "@/components/AreaSearchControls";
+import { DiscoveryExplorer } from "@/components/consumer/DiscoveryExplorer";
 
 export const revalidate = 300; // Cookie-free ISR (5 minutes)
 
@@ -49,45 +48,22 @@ export default async function AreaCategoryPage({
     dbOffline = true;
   }
 
-  const mapPins = items
-    .filter((i): i is typeof i & { lat: number; lng: number } => i.lat !== null && i.lng !== null)
-    .map((i) => ({
-      slug: i.slug,
-      nameEn: i.nameEn,
-      nameBn: i.nameBn,
-      lat: i.lat,
-      lng: i.lng,
-      bayesianScore: i.bayesianScore,
-    }));
-
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">
-            Dhaka · {area}
-          </p>
-          <h1 className="text-2xl font-extrabold capitalize text-slate-900">
-            {category} in {area}
-          </h1>
-        </div>
-        <span className="text-xs text-slate-500">{items.length} verified listings</span>
-      </div>
-
-      <DhakaMapView pins={mapPins} />
-
+    <div className="mx-auto max-w-7xl px-4 py-8">
       {dbOffline && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-6 rounded-3xl border border-cream-300 bg-sage p-4 text-sm text-pine">
           Connect <code>DATABASE_URL</code> and run <code>pnpm db:migrate</code> +{" "}
           <code>scripts/seed-dhaka-osm.py</code> to populate Dhaka listings.
         </div>
       )}
 
-      <AreaSearchControls
+      <DiscoveryExplorer
         initialItems={items}
-        areaSlug={area}
-        categorySlug={category}
         initialQuery={sp.q ?? ""}
+        initialArea={area}
+        initialCategory={category}
+        heading={`${category} in ${area}`}
+        subheading={`Verified ${category} listings in ${area}, Dhaka.`}
       />
     </div>
   );

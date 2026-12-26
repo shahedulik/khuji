@@ -53,12 +53,12 @@ export function DhakaMapView({ pins, center = [90.4125, 23.7925] }: { pins: MapP
       const profileLink = document.createElement("a");
       profileLink.href = `/p/${encodeURIComponent(pin.slug)}`;
       profileLink.textContent = language === "bn" ? "প্রোফাইল দেখুন" : "View Profile";
-      profileLink.style.color = "#059669";
+      profileLink.style.color = "#103830";
       profileLink.style.textDecoration = "underline";
       popupContent.append(name, score, profileLink);
 
       const popup = new maplibregl.Popup({ offset: 18 }).setDOMContent(popupContent);
-      new maplibregl.Marker({ color: "#059669" })
+      new maplibregl.Marker({ color: "#103830" })
         .setLngLat([pin.lng, pin.lat])
         .setPopup(popup)
         .addTo(map);
@@ -69,9 +69,19 @@ export function DhakaMapView({ pins, center = [90.4125, 23.7925] }: { pins: MapP
 
   return (
     <div
-      ref={containerRef}
-      className="h-72 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
-      aria-label="Dhaka Verified Businesses Map"
-    />
+      className="relative overflow-hidden rounded-3xl border border-cream-300"
+      role="region"
+      aria-label="Dhaka verified businesses map"
+    >
+      <div
+        ref={containerRef}
+        className="h-72 w-full bg-sage"
+        aria-label="Dhaka Verified Businesses Map"
+      />
+      <p className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-[11px] font-semibold text-pine shadow-sm">
+        <span className="inline-block size-2 rounded-full bg-pine" aria-hidden />
+        {pins.length} Dhaka {pins.length === 1 ? "listing" : "listings"}
+      </p>
+    </div>
   );
 }
