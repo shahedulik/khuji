@@ -38,11 +38,12 @@ export function renderTrustBadgeSvg({
   const safeCount = escapeXml(String(Math.max(0, Math.trunc(verifiedCount))));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96" role="img" aria-label="${safeName} KHUJI verified trust badge">
-<rect width="360" height="96" rx="14" fill="#fff" stroke="#d1d5db"/>
-<rect width="8" height="96" rx="4" fill="#059669"/>
-<text x="24" y="29" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">${safeName}</text>
-<text x="24" y="57" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#047857">KHUJI Verified · ★ ${safeScore}</text>
-<text x="24" y="79" font-family="Arial,sans-serif" font-size="12" fill="#475569">${safeCount} verified reviews</text>
-<text x="332" y="81" text-anchor="end" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#64748b">khuji.bd</text>
+<rect width="360" height="96" rx="14" fill="#103830" stroke="#103830"/>
+<rect width="8" height="96" rx="4" fill="#D0E870"/>
+<text x="24" y="29" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#F8F8F0">${safeName}</text>
+<rect x="20" y="39" width="206" height="26" rx="13" fill="#D0E870"/>
+<text x="28" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#103830">KHUJI Verified · ★ ${safeScore}</text>
+<text x="24" y="82" font-family="Arial,sans-serif" font-size="12" fill="#E8F0E0">${safeCount} verified reviews</text>
+<text x="332" y="81" text-anchor="end" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#E8F0E0">khuji.bd</text>
 </svg>`;
 }

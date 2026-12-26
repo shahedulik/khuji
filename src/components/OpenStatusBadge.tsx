@@ -56,10 +56,10 @@ export function OpenStatusBadge({ businessId }: { businessId: string }) {
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
         status?.isOpenNow
-          ? "bg-emerald-100 text-emerald-800"
+          ? "bg-lime text-pine"
           : status?.isOpenNow === false
-            ? "bg-slate-100 text-slate-700"
-            : "bg-amber-50 text-amber-800"
+            ? "bg-sage text-pine"
+            : "bg-sage text-pine"
       }`}
       aria-live="polite"
     >

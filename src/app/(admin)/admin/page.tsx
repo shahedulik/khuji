@@ -66,9 +66,9 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900";
+  "w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-sm text-pine";
 const buttonClass =
-  "rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-50";
+  "rounded-lg bg-pine px-3 py-2 text-xs font-semibold text-cream hover:bg-brand-700 disabled:opacity-50";
 
 export default function AdminModerationPage() {
   const [panel, setPanel] = useState<Panel>("claims");
@@ -241,9 +241,9 @@ export default function AdminModerationPage() {
   return (
     <section className="space-y-6">
       <header className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-brand-700">Operations</p>
-        <h1 className="text-2xl font-extrabold text-slate-900">Trust & runbook console</h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-xs font-bold uppercase tracking-widest text-pine">Operations</p>
+        <h1 className="text-2xl font-extrabold text-pine">Trust & runbook console</h1>
+        <p className="text-sm text-pine/75">
           Admin actions are audited. Receipt and claim proofs are private and signed for 90 seconds.
         </p>
       </header>
@@ -257,7 +257,7 @@ export default function AdminModerationPage() {
             aria-selected={panel === item.id}
             onClick={() => setPanel(item.id)}
             className={`rounded-lg px-3 py-2 text-sm font-semibold ${
-              panel === item.id ? "bg-brand-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200"
+              panel === item.id ? "bg-pine text-cream" : "bg-sage text-pine ring-1 ring-sage"
             }`}
           >
             {item.label}
@@ -265,7 +265,7 @@ export default function AdminModerationPage() {
         ))}
       </div>
       {notice && (
-        <p role="status" className="rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">
+        <p role="status" className="rounded-lg border border-sage bg-sage p-3 text-sm text-pine">
           {notice}
         </p>
       )}
@@ -273,16 +273,16 @@ export default function AdminModerationPage() {
       {panel === "claims" && (
         <section className="space-y-3" aria-label="Claims and proof review">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">Pending claims ({claims.length})</h2>
+            <h2 className="text-lg font-bold text-pine">Pending claims ({claims.length})</h2>
             <button type="button" className={buttonClass} disabled={busy} onClick={() => void runAction(refreshQueues, "Queues refreshed.")}>
               Refresh
             </button>
           </div>
-          {claims.length === 0 && <p className="rounded-xl bg-white p-5 text-sm text-slate-600">No claims awaiting review.</p>}
+          {claims.length === 0 && <p className="rounded-xl bg-sage p-5 text-sm text-pine/75">No claims awaiting review.</p>}
           {claims.map((claim) => (
-            <article key={claim.id} className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+            <article key={claim.id} className="space-y-3 rounded-xl border border-sage bg-cream p-4">
               <div>
-                <h3 className="font-bold text-slate-900">{claim.businessNameEn}</h3>
+                <h3 className="font-bold text-pine">{claim.businessNameEn}</h3>
                 <p className="text-xs text-slate-500">
                   {claim.businessSlug} · {claim.areaSlug} · {claim.status}
                 </p>
@@ -300,7 +300,7 @@ export default function AdminModerationPage() {
                 )}
                 <button type="button" className={buttonClass} disabled={busy} onClick={() => void decideClaim(claim.id, "approved")}>Approve</button>
                 <button type="button" className="rounded-lg bg-rose-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50" disabled={busy} onClick={() => void decideClaim(claim.id, "rejected")}>Reject</button>
-                <button type="button" className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 disabled:opacity-50" disabled={busy} onClick={() => void decideClaim(claim.id, "revoked")}>Revoke</button>
+                    <button type="button" className="rounded-lg border border-pine/30 px-3 py-2 text-xs font-semibold text-pine disabled:opacity-50" disabled={busy} onClick={() => void decideClaim(claim.id, "revoked")}>Revoke</button>
               </div>
             </article>
           ))}
@@ -309,16 +309,16 @@ export default function AdminModerationPage() {
 
       {panel === "reviews" && (
         <section className="space-y-3" aria-label="Review moderation">
-          <form onSubmit={lookupReview} className="flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-white p-4">
+          <form onSubmit={lookupReview} className="flex flex-wrap gap-2 rounded-xl border border-sage bg-sage p-4">
             <input className={`${inputClass} min-w-64 flex-1`} value={reviewId} onChange={(event) => setReviewId(event.target.value)} placeholder="Review UUID" required />
             <button className={buttonClass} disabled={busy}>Lookup UUID</button>
           </form>
-          <h2 className="text-lg font-bold text-slate-900">Flagged reviews ({reviews.length})</h2>
-          {reviews.length === 0 && <p className="rounded-xl bg-white p-5 text-sm text-slate-600">No flagged reviews loaded.</p>}
+          <h2 className="text-lg font-bold text-pine">Flagged reviews ({reviews.length})</h2>
+          {reviews.length === 0 && <p className="rounded-xl bg-sage p-5 text-sm text-pine/75">No flagged reviews loaded.</p>}
           {reviews.map((review) => (
-            <article key={review.id} className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+            <article key={review.id} className="space-y-3 rounded-xl border border-sage bg-cream p-4">
               <div>
-                <h3 className="font-bold text-slate-900">{review.businessNameEn} · {review.overallRating}/5</h3>
+                <h3 className="font-bold text-pine">{review.businessNameEn} · {review.overallRating}/5</h3>
                 <p className="break-all text-xs text-slate-500">{review.id} · {review.businessSlug} · {review.status} · {review.verificationTier}</p>
               </div>
               <p className="text-sm text-slate-700">{review.authorDisplaySnapshot}: {review.bodyText || "No written review."}</p>
@@ -329,8 +329,8 @@ export default function AdminModerationPage() {
                   </button>
                 )}
                 <button type="button" className={buttonClass} disabled={busy} onClick={() => void moderateReview(review.id, "published")}>Publish</button>
-                <button type="button" className="rounded-lg bg-amber-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50" disabled={busy} onClick={() => void moderateReview(review.id, "quarantined_fraud")}>Quarantine fraud</button>
-                <button type="button" className="rounded-lg border border-rose-300 px-3 py-2 text-xs font-semibold text-rose-800 disabled:opacity-50" disabled={busy} onClick={() => void moderateReview(review.id, "under_legal_review")}>Hold for legal review</button>
+                  <button type="button" className="rounded-lg bg-amber-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50" disabled={busy} onClick={() => void moderateReview(review.id, "quarantined_fraud")}>Quarantine fraud</button>
+                      <button type="button" className="rounded-lg border border-rose-300 px-3 py-2 text-xs font-semibold text-rose-800 disabled:opacity-50" disabled={busy} onClick={() => void moderateReview(review.id, "under_legal_review")}>Hold for legal review</button>
               </div>
             </article>
           ))}
@@ -338,9 +338,9 @@ export default function AdminModerationPage() {
       )}
 
       {panel === "freeze" && (
-        <form onSubmit={applyBusinessState} className="max-w-2xl space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="text-lg font-bold text-slate-900">Anti-extortion spike freeze</h2>
-          <p className="text-sm text-slate-600">Apply a submission state to pause or require verified reviews. Each change is audited.</p>
+        <form onSubmit={applyBusinessState} className="max-w-2xl space-y-4 rounded-xl border border-sage bg-sage p-5">
+          <h2 className="text-lg font-bold text-pine">Anti-extortion spike freeze</h2>
+          <p className="text-sm text-pine/75">Apply a submission state to pause or require verified reviews. Each change is audited.</p>
           <input className={inputClass} value={businessId} onChange={(event) => setBusinessId(event.target.value)} placeholder="Target Business UUID" required />
           <select className={inputClass} value={businessState} onChange={(event) => setBusinessState(event.target.value as typeof businessState)}>
             <option value="open">Open (normal)</option>
@@ -353,8 +353,8 @@ export default function AdminModerationPage() {
 
       {panel === "duplicates" && (
         <section className="space-y-4">
-          <form onSubmit={findDuplicates} className="grid gap-3 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-2">
-            <h2 className="text-lg font-bold text-slate-900 sm:col-span-2">120m cross-script duplicate finder</h2>
+          <form onSubmit={findDuplicates} className="grid gap-3 rounded-xl border border-sage bg-sage p-5 sm:grid-cols-2">
+            <h2 className="text-lg font-bold text-pine sm:col-span-2">120m cross-script duplicate finder</h2>
             <input className={inputClass} value={duplicateInput.nameEn} onChange={(event) => setDuplicateInput({ ...duplicateInput, nameEn: event.target.value })} placeholder="English business name" required />
             <input className={inputClass} value={duplicateInput.nameBn} onChange={(event) => setDuplicateInput({ ...duplicateInput, nameBn: event.target.value })} placeholder="Bangla name (optional)" />
             <input className={inputClass} type="number" step="any" value={duplicateInput.lat} onChange={(event) => setDuplicateInput({ ...duplicateInput, lat: event.target.value })} placeholder="Latitude" required />
@@ -364,17 +364,17 @@ export default function AdminModerationPage() {
           {candidates.length > 0 && (
             <div className="space-y-2">
               {candidates.map((candidate) => (
-                <button key={candidate.id} type="button" onClick={() => setTarget(candidate)} className={`block w-full rounded-xl border bg-white p-4 text-left ${target?.id === candidate.id ? "border-brand-700 ring-2 ring-brand-100" : "border-slate-200"}`}>
-                  <span className="font-semibold text-slate-900">{candidate.nameEn}{candidate.nameBn ? ` · ${candidate.nameBn}` : ""}</span>
+                <button key={candidate.id} type="button" onClick={() => setTarget(candidate)} className={`block w-full rounded-xl border bg-cream p-4 text-left ${target?.id === candidate.id ? "border-pine ring-2 ring-sage" : "border-sage"}`}>
+                  <span className="font-semibold text-pine">{candidate.nameEn}{candidate.nameBn ? ` · ${candidate.nameBn}` : ""}</span>
                   <span className="block text-xs text-slate-500">{candidate.id} · {candidate.areaSlug} · {candidate.distanceMeters}m · cross-script {candidate.crossScriptScore}</span>
                 </button>
               ))}
             </div>
           )}
-          <form onSubmit={mergeBusinesses} className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
-            <h3 className="font-bold text-slate-900">Atomic merge</h3>
+          <form onSubmit={mergeBusinesses} className="space-y-3 rounded-xl border border-sage bg-cream p-5">
+            <h3 className="font-bold text-pine">Atomic merge</h3>
             <input className={inputClass} value={sourceBusinessId} onChange={(event) => setSourceBusinessId(event.target.value)} placeholder="Source business UUID (A)" required />
-            <p className="text-sm text-slate-600">Canonical target: {target ? `${target.nameEn} (${target.id})` : "Select a candidate above."}</p>
+            <p className="text-sm text-pine/75">Canonical target: {target ? `${target.nameEn} (${target.id})` : "Select a candidate above."}</p>
             <p className="text-xs text-amber-800">Confirmation preserves the old slug as a 302 redirect for 7 days before promotion to 301.</p>
             <button className={buttonClass} disabled={busy || !target}>Confirm merge</button>
           </form>
@@ -383,16 +383,16 @@ export default function AdminModerationPage() {
 
       {panel === "calendar" && (
         <section className="grid gap-5 lg:grid-cols-2">
-          <form onSubmit={saveCalendarEvent} className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-lg font-bold text-slate-900">Moon-Sighting Committee calendar</h2>
+          <form onSubmit={saveCalendarEvent} className="space-y-3 rounded-xl border border-sage bg-sage p-5">
+            <h2 className="text-lg font-bold text-pine">Moon-Sighting Committee calendar</h2>
             <input className={inputClass} value={calendarInput.eventKey} onChange={(event) => setCalendarInput({ ...calendarInput, eventKey: event.target.value })} placeholder="e.g. ramadan_2027" required />
             <label className="block space-y-1 text-xs font-semibold text-slate-600">Start date<input className={inputClass} type="date" value={calendarInput.startDate} onChange={(event) => setCalendarInput({ ...calendarInput, startDate: event.target.value })} required /></label>
             <label className="block space-y-1 text-xs font-semibold text-slate-600">End date<input className={inputClass} type="date" value={calendarInput.endDate} onChange={(event) => setCalendarInput({ ...calendarInput, endDate: event.target.value })} required /></label>
             <button className={buttonClass} disabled={busy}>Confirm committee dates</button>
           </form>
-          <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
+          <section className="space-y-3 rounded-xl border border-sage bg-cream p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-slate-900">Zero-PII audit events</h2>
+              <h2 className="text-lg font-bold text-pine">Zero-PII audit events</h2>
               <button type="button" className={buttonClass} disabled={busy} onClick={() => void runAction(refreshAudit, "Audit log refreshed.")}>Refresh</button>
             </div>
             <div className="overflow-x-auto">

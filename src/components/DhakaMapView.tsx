@@ -53,12 +53,12 @@ export function DhakaMapView({ pins, center = [90.4125, 23.7925] }: { pins: MapP
       const profileLink = document.createElement("a");
       profileLink.href = `/p/${encodeURIComponent(pin.slug)}`;
       profileLink.textContent = language === "bn" ? "প্রোফাইল দেখুন" : "View Profile";
-      profileLink.style.color = "#059669";
+      profileLink.style.color = "#103830";
       profileLink.style.textDecoration = "underline";
       popupContent.append(name, score, profileLink);
 
       const popup = new maplibregl.Popup({ offset: 18 }).setDOMContent(popupContent);
-      new maplibregl.Marker({ color: "#059669" })
+      new maplibregl.Marker({ color: "#103830" })
         .setLngLat([pin.lng, pin.lat])
         .setPopup(popup)
         .addTo(map);
@@ -70,7 +70,7 @@ export function DhakaMapView({ pins, center = [90.4125, 23.7925] }: { pins: MapP
   return (
     <div
       ref={containerRef}
-      className="h-72 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+      className="h-72 w-full overflow-hidden rounded-xl border border-sage bg-sage"
       aria-label="Dhaka Verified Businesses Map"
     />
   );

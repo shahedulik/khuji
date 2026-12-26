@@ -13,7 +13,7 @@ export async function GET(
 
   if (resolved.kind !== "found") {
     return new NextResponse(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="72" viewBox="0 0 300 72" role="img" aria-label="KHUJI listing not found"><rect width="300" height="72" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="20" y="43" font-family="Arial,sans-serif" font-size="16" fill="#475569">KHUJI listing not found · khuji.bd</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="72" viewBox="0 0 300 72" role="img" aria-label="KHUJI listing not found"><rect width="300" height="72" rx="12" fill="#103830" stroke="#103830"/><rect width="7" height="72" rx="3" fill="#D0E870"/><text x="20" y="43" font-family="Arial,sans-serif" font-size="16" fill="#F8F8F0">KHUJI listing not found · khuji.bd</text></svg>`,
       {
         status: 404,
         headers: {

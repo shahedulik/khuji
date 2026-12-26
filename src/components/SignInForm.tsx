@@ -142,28 +142,28 @@ export function SignInForm() {
   }
 
   return (
-    <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="space-y-5 rounded-2xl border border-sage bg-cream p-5 shadow-sm sm:p-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Sign in to KHUJI</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-extrabold text-pine">Sign in to KHUJI</h1>
+        <p className="mt-1 text-sm text-pine/75">
           Google is the quickest option. Email codes are available as a fallback.
         </p>
       </div>
       {verified ? (
-        <div className="space-y-3 rounded-lg bg-emerald-50 p-4">
-          <p className="text-sm text-emerald-800">Your code was verified. Complete the consent record to finish signing in.</p>
+        <div className="space-y-3 rounded-lg bg-sage p-4">
+          <p className="text-sm text-pine">Your code was verified. Complete the consent record to finish signing in.</p>
           <button
             type="button"
             onClick={() => void recordConsentAndContinue()}
             disabled={busy}
-            className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="w-full rounded-lg bg-pine px-4 py-2.5 text-sm font-semibold text-cream disabled:opacity-50"
           >
             {busy ? "Recording consent..." : "Record consent and continue"}
           </button>
         </div>
       ) : (
         <>
-          <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+          <label className="flex items-start gap-2 text-xs leading-5 text-pine/80">
             <input
               type="checkbox"
               checked={consented}
@@ -172,26 +172,26 @@ export function SignInForm() {
               required
             />
             <span>
-              I agree to the <a href="/legal/terms" className="font-semibold text-brand-700 underline">Terms of Service</a>
-              {" "}and <a href="/legal/privacy" className="font-semibold text-brand-700 underline">Privacy Policy</a> (version 2026.1).
+              I agree to the <a href="/terms" className="font-semibold text-pine underline">Terms of Service</a>
+              {" "}and <a href="/privacy" className="font-semibold text-pine underline">Privacy Policy</a> (version 2026.1).
             </span>
           </label>
           <button
             type="button"
             onClick={() => void continueWithGoogle()}
             disabled={busy || !consented}
-            className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-50"
+            className="w-full rounded-xl bg-pine px-4 py-3 text-sm font-bold text-cream hover:bg-brand-700 disabled:opacity-50"
           >
             Continue with Google
           </button>
-          <div className="flex items-center gap-3 text-xs text-slate-400">
-            <span className="h-px flex-1 bg-slate-200" />
+          <div className="flex items-center gap-3 text-xs text-pine/50">
+            <span className="h-px flex-1 bg-sage" />
             or use email
-            <span className="h-px flex-1 bg-slate-200" />
+            <span className="h-px flex-1 bg-sage" />
           </div>
           {step === "request" ? (
             <form onSubmit={requestCode} className="space-y-3">
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-pine">
                 Email
                 <input
                   type="email"
@@ -200,28 +200,28 @@ export function SignInForm() {
                   maxLength={180}
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                  className="mt-1 w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-pine"
                 />
               </label>
               <TurnstileWidget onToken={setTurnstileToken} />
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg border border-brand-600 px-4 py-2.5 text-sm font-semibold text-brand-700 disabled:opacity-50"
+                className="w-full rounded-lg border border-pine px-4 py-2.5 text-sm font-semibold text-pine disabled:opacity-50"
               >
                 {busy ? "Sending..." : "Send 6-digit email code"}
               </button>
             </form>
           ) : (
             <form onSubmit={verifyCode} className="space-y-3">
-              <p className="text-sm text-slate-600">Enter the six-digit code sent to {email}.</p>
-              <label className="block text-sm font-medium text-slate-700">
+              <p className="text-sm text-pine/75">Enter the six-digit code sent to {email}.</p>
+              <label className="block text-sm font-medium text-pine">
                 Display name (optional)
                 <input
                   value={displayName}
                   maxLength={80}
                   onChange={(event) => setDisplayName(event.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                  className="mt-1 w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-pine"
                 />
               </label>
               <input
@@ -233,19 +233,19 @@ export function SignInForm() {
                 value={code}
                 onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
                 aria-label="6-digit verification code"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-center text-xl tracking-[0.4em]"
+                className="w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-center text-xl tracking-[0.4em] text-pine"
               />
               <button
                 type="submit"
                 disabled={busy || !consented}
-                className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                className="w-full rounded-lg bg-pine px-4 py-2.5 text-sm font-semibold text-cream disabled:opacity-50"
               >
                 {busy ? "Verifying..." : "Verify code and continue"}
               </button>
               <button
                 type="button"
                 onClick={() => setStep("request")}
-                className="w-full text-xs font-medium text-slate-600 underline"
+                className="w-full text-xs font-medium text-pine/75 underline"
               >
                 Use a different email
               </button>

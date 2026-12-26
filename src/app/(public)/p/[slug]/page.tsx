@@ -58,29 +58,29 @@ export default async function BusinessProfilePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-2xl border border-sage bg-sage p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase text-brand-700">
+            <p className="text-xs font-semibold uppercase text-pine/75">
               {business.areaSlug} · {business.categorySlug}
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+            <h1 className="mt-1 text-2xl font-extrabold text-pine">
               <LocalizedBusinessName nameEn={business.nameEn} nameBn={business.nameBn} />
             </h1>
             <OpenStatusBadge businessId={business.id} />
-            <p className="mt-2 text-sm text-slate-600">{business.addressEn ?? "Dhaka, Bangladesh"}</p>
+            <p className="mt-2 text-sm text-pine/75">{business.addressEn ?? "Dhaka, Bangladesh"}</p>
             {business.organizationId === null && (
               <Link
                 href={`/claim?businessId=${encodeURIComponent(business.id)}&name=${encodeURIComponent(business.nameEn)}&slug=${encodeURIComponent(business.slug)}`}
-                className="mt-3 inline-block text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-brand-700"
+                className="mt-3 inline-block text-xs font-medium text-pine/70 underline decoration-pine/30 underline-offset-2 hover:text-pine"
               >
                 Own this business? Claim free
               </Link>
             )}
           </div>
-          <div className="rounded-xl bg-brand-50 px-4 py-3 text-right">
-            <div className="text-2xl font-extrabold text-brand-800">{bayesianScore.toFixed(2)} ★</div>
-            <div className="text-xs text-brand-700">
+          <div className="rounded-xl bg-lime px-4 py-3 text-right">
+            <div className="text-2xl font-extrabold text-pine">{bayesianScore.toFixed(2)} ★</div>
+            <div className="text-xs text-pine">
               {business.ratingCount} total · {business.verifiedRatingCount} verified
             </div>
           </div>
@@ -97,22 +97,22 @@ export default async function BusinessProfilePage({
       />
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">Community Reviews</h2>
+        <h2 className="text-lg font-bold text-pine">Community Reviews</h2>
         {reviews.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-500">
+          <p className="rounded-xl border border-sage bg-sage p-5 text-sm text-pine/70">
             No reviews yet. Be the first verified reviewer for {business.nameEn}.
           </p>
         ) : (
           reviews.map((rev) => (
-            <article key={rev.id} className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-slate-800">{rev.authorDisplaySnapshot}</span>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium uppercase">
+            <article key={rev.id} className="rounded-xl border border-sage bg-sage p-4">
+              <div className="flex items-center justify-between text-xs text-pine/70">
+                <span className="font-semibold text-pine">{rev.authorDisplaySnapshot}</span>
+                <span className="rounded-full bg-cream px-2 py-0.5 font-medium uppercase text-pine">
                   {rev.verificationTier === "unverified" ? "Community" : `Verified (${rev.verificationTier})`}
                 </span>
               </div>
-              <div className="mt-1 text-sm font-bold text-brand-700">{rev.overallRating} / 5 ★</div>
-              {rev.bodyText && <p className="mt-1 text-sm text-slate-700">{rev.bodyText}</p>}
+              <div className="mt-1 text-sm font-bold text-pine">{rev.overallRating} / 5 ★</div>
+              {rev.bodyText && <p className="mt-1 text-sm text-pine/90">{rev.bodyText}</p>}
             </article>
           ))
         )}

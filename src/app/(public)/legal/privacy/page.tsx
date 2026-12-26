@@ -1,6 +1,6 @@
 export default function PrivacyPage() {
   return (
-    <article className="prose prose-slate mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6">
+    <article className="prose prose-slate mx-auto max-w-3xl rounded-2xl border border-sage bg-cream p-5 sm:p-6">
       <h1>KHUJI Privacy Policy</h1>
       <p>Version 2026.1 · Effective 25 December 2026</p>
       <h2>Information we use</h2>

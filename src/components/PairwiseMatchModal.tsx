@@ -108,7 +108,7 @@ export function PairwiseMatchModal({
 
   if (error && !visible) {
     return (
-      <p className="text-xs text-slate-500" role="status">
+      <p className="text-xs text-pine/70" role="status">
         {error}
       </p>
     );
@@ -123,16 +123,16 @@ export function PairwiseMatchModal({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
+    <div     className="fixed inset-0 z-50 flex items-center justify-center bg-pine/70 p-4">
       <section
-        className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl"
+        className="w-full max-w-lg rounded-2xl border border-sage bg-cream p-5 shadow-xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="pairwise-title"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id="pairwise-title" className="text-lg font-bold text-slate-900">
+            <h2 id="pairwise-title" className="text-lg font-bold text-pine">
               {language === "bn" ? "ঢাকার কোন জায়গাটি আপনার পছন্দ?" : "Which Dhaka spot do you prefer?"}
             </h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -149,7 +149,7 @@ export function PairwiseMatchModal({
         </div>
 
         {voteResult ? (
-          <p className="mt-5 rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">
+          <p className="mt-5 rounded-xl bg-sage p-4 text-sm font-semibold text-pine">
             {language === "bn" ? "ধন্যবাদ! নতুন Elo স্কোর:" : "Thanks! Updated Elo score:"}{" "}
             {voteResult.winner.id === businessId
               ? voteResult.winner.newElo
@@ -161,7 +161,7 @@ export function PairwiseMatchModal({
               type="button"
               disabled={busy}
               onClick={() => void submitVote(businessId, candidate.id)}
-              className="min-h-20 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm font-bold text-brand-900 hover:bg-brand-100 disabled:opacity-50"
+              className="min-h-20 rounded-xl border border-sage bg-sage p-3 text-sm font-bold text-pine hover:bg-brand-100 disabled:opacity-50"
             >
               {currentName}
             </button>
@@ -169,7 +169,7 @@ export function PairwiseMatchModal({
               type="button"
               disabled={busy}
               onClick={() => void submitVote(candidate.id, businessId)}
-              className="min-h-20 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm font-bold text-brand-900 hover:bg-brand-100 disabled:opacity-50"
+              className="min-h-20 rounded-xl border border-sage bg-sage p-3 text-sm font-bold text-pine hover:bg-brand-100 disabled:opacity-50"
             >
               {candidateName}
             </button>
@@ -180,7 +180,7 @@ export function PairwiseMatchModal({
           <button
             type="button"
             onClick={() => setVisible(false)}
-            className="mt-4 w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 w-full rounded-lg bg-pine px-4 py-2 text-sm font-semibold text-cream"
           >
             {language === "bn" ? "সম্পন্ন" : "Done"}
           </button>

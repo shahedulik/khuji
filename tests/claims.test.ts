@@ -24,6 +24,9 @@ describe("trust badge SVG", () => {
     expect(svg).toContain("&lt;img");
     expect(svg).toContain("&amp; shop");
     expect(svg).not.toContain("<img");
+    expect(svg).toContain('fill="#103830"');
+    expect(svg).toContain('fill="#D0E870"');
+    expect(svg).toContain('fill="#F8F8F0"');
     expect(Buffer.byteLength(svg, "utf8")).toBeLessThan(4 * 1024);
   });
 });

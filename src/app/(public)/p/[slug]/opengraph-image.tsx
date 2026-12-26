@@ -33,9 +33,9 @@ function card({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "linear-gradient(135deg, #f0fdf4 0%, #ffffff 58%, #ecfeff 100%)",
-          color: "#0f172a",
-          fontFamily: "sans-serif",
+          background: "#103830",
+          color: "#F8F8F0",
+          fontFamily: "Georgia, serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -47,8 +47,8 @@ function card({
               width: 58,
               height: 58,
               borderRadius: 16,
-              background: "#059669",
-              color: "white",
+              background: "#D0E870",
+              color: "#103830",
               fontSize: 30,
               fontWeight: 800,
             }}
@@ -61,8 +61,8 @@ function card({
               display: "flex",
               marginLeft: 12,
               borderRadius: 999,
-              background: "#d1fae5",
-              color: "#047857",
+              background: "#E8F0E0",
+              color: "#103830",
               padding: "8px 16px",
               fontSize: 18,
               fontWeight: 700,
@@ -72,28 +72,28 @@ function card({
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ display: "flex", fontSize: 60, lineHeight: 1.1, fontWeight: 800 }}>
+          <div style={{ display: "flex", fontSize: 60, lineHeight: 1.1, fontWeight: 800, color: "#F8F8F0" }}>
             {name}
           </div>
           {!fallback && (
-            <div style={{ display: "flex", fontSize: 26, color: "#475569" }}>
+            <div style={{ display: "flex", fontSize: 26, color: "#E8F0E0" }}>
               {area} · {category}
             </div>
           )}
           <div style={{ display: "flex", alignItems: "center", gap: 32, marginTop: 8 }}>
             {!fallback && (
               <>
-                <div style={{ display: "flex", color: "#047857", fontSize: 40, fontWeight: 800 }}>
+                <div style={{ display: "flex", color: "#D0E870", fontSize: 40, fontWeight: 800 }}>
                   ★ {score}
                 </div>
-                <div style={{ display: "flex", fontSize: 22, color: "#475569" }}>
+                <div style={{ display: "flex", fontSize: 22, color: "#E8F0E0" }}>
                   {total} reviews · {verified} verified
                 </div>
               </>
             )}
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 20, color: "#64748b" }}>
+        <div style={{ display: "flex", fontSize: 20, color: "#E8F0E0" }}>
           Discover trusted places across Dhaka · khuji
         </div>
       </div>

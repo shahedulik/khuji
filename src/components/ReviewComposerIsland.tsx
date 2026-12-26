@@ -163,12 +163,12 @@ export function ReviewComposerIsland({
 
   return (
     <>
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-      <h3 className="text-base font-bold text-slate-900">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-sage bg-cream p-4 sm:p-5">
+      <h3 className="text-base font-bold text-pine">
         {language === "bn" ? "দ্রুত রেটিং (৩০ সেকেন্ড)" : "Quick Micro-Rating (30 seconds)"}
       </h3>
       {submissionState === "verified_only" && (
-        <p className="rounded bg-blue-50 p-2 text-xs text-blue-800">
+        <p className="rounded bg-sage p-2 text-xs text-pine">
           {language === "bn"
             ? "শুধু যাচাইকৃত মোড: নিচে QR বিল টোকেন বা bKash/Nagad TrxID যোগ করুন।"
             : "Verified-Only Mode active: attach a QR Bill token or bKash/Nagad TrxID below."}
@@ -182,7 +182,7 @@ export function ReviewComposerIsland({
             type="button"
             onClick={() => setOverallRating(star)}
             className={`rounded-lg px-3 py-1.5 text-sm font-bold ${
-              overallRating >= star ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-500"
+              overallRating >= star ? "bg-pine text-cream" : "bg-sage text-pine/70"
             }`}
           >
             {star} ★
@@ -207,8 +207,8 @@ export function ReviewComposerIsland({
               }
               className={`rounded-full border px-3 py-1 text-xs font-medium capitalize ${
                 active
-                  ? "border-brand-600 bg-brand-50 text-brand-700"
-                  : "border-slate-200 text-slate-600"
+                  ? "border-pine bg-sage text-pine"
+                  : "border-sage text-pine/75"
               }`}
             >
               {tag.labelEn} ({tag.labelBn})
@@ -226,14 +226,14 @@ export function ReviewComposerIsland({
             : "Write in Bangla, Banglish, or English..."
         }
         rows={3}
-        className="w-full rounded-lg border border-slate-300 p-3 text-sm focus:border-brand-600 focus:outline-none"
+        className="w-full rounded-lg border border-pine/20 bg-cream p-3 text-sm text-pine placeholder:text-pine/50 focus:border-pine focus:outline-none"
       />
 
       <div className="grid gap-3 sm:grid-cols-2">
         <select
           value={proofType}
           onChange={(e) => setProofType(e.target.value as typeof proofType)}
-          className="rounded-lg border border-slate-300 p-2 text-sm"
+          className="rounded-lg border border-pine/20 bg-cream p-2 text-sm text-pine"
         >
           <option value="">Optional: Add Proof of Visit (2x Trust Weight)</option>
           {VERTICAL_CONFIG.allowedProofTypes.map((type) => (
@@ -260,7 +260,7 @@ export function ReviewComposerIsland({
                 ? "TrxID / QR কোড দিন (মূল তথ্য সংরক্ষণ করা হয় না)"
                 : "Enter TrxID / QR Code (never stored in raw form)"
             }
-            className="rounded-lg border border-slate-300 p-2 text-sm"
+            className="rounded-lg border border-pine/20 bg-cream p-2 text-sm text-pine"
           />
         )}
       </div>
@@ -268,7 +268,7 @@ export function ReviewComposerIsland({
       <TurnstileWidget onToken={setTurnstileToken} refreshKey={turnstileRefreshKey} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+        <label className="cursor-pointer rounded-lg border border-pine/20 px-3 py-1.5 text-xs font-medium text-pine hover:bg-sage">
           {uploading
             ? language === "bn"
               ? "WebP তৈরি হচ্ছে..."
@@ -291,7 +291,7 @@ export function ReviewComposerIsland({
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+          className="rounded-lg bg-pine px-5 py-2 text-sm font-semibold text-cream hover:bg-brand-700 disabled:opacity-50"
         >
           {submitting
             ? language === "bn"
@@ -303,7 +303,7 @@ export function ReviewComposerIsland({
         </button>
       </div>
 
-      {feedback && <p className="text-xs font-medium text-slate-700">{feedback}</p>}
+      {feedback && <p className="text-xs font-medium text-pine">{feedback}</p>}
     </form>
     <PairwiseMatchModal
       reviewSubmitted={pairwiseSubmission}

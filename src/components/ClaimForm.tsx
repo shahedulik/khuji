@@ -134,18 +134,18 @@ export function ClaimForm() {
   }
 
   return (
-    <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="space-y-5 rounded-2xl border border-sage bg-cream p-5 shadow-sm sm:p-6">
       <div>
-        <p className="text-xs font-bold uppercase tracking-wide text-brand-700">Free merchant claim</p>
-        <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+        <p className="text-xs font-bold uppercase tracking-wide text-pine">Free merchant claim</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-pine">
           {business.name ? `Claim ${business.name}` : "Claim a KHUJI business"}
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-pine/75">
           Submit business proof for review. NID or personal identity document images are prohibited and must not be uploaded.
         </p>
       </div>
       <form onSubmit={submitClaim} className="space-y-4">
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-medium text-pine">
           Brand name
           <input
             required
@@ -153,24 +153,24 @@ export function ClaimForm() {
             maxLength={120}
             value={brandName}
             onChange={(event) => setBrandName(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            className="mt-1 w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-pine"
           />
         </label>
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-medium text-pine">
           Trade license number (optional)
           <input
             maxLength={80}
             value={tradeLicenseNo}
             onChange={(event) => setTradeLicenseNo(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            className="mt-1 w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-pine"
           />
         </label>
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-medium text-pine">
           Proof method
           <select
             value={proofType}
             onChange={(event) => setProofType(event.target.value as ClaimProofType)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            className="mt-1 w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-pine"
           >
             <option value="trade_license">Trade license image/document</option>
             <option value="storefront_sign_photo">Storefront sign photo</option>
@@ -192,37 +192,37 @@ export function ClaimForm() {
             </span>
           </label>
         )}
-        <div className="space-y-2 rounded-lg bg-slate-50 p-3">
-          <label className="block text-sm font-medium text-slate-700">
+        <div className="space-y-2 rounded-lg bg-sage p-3">
+          <label className="block text-sm font-medium text-pine">
             Dhaka address check (optional)
             <input
               value={addressQuery}
               onChange={(event) => setAddressQuery(event.target.value)}
               placeholder="e.g. Road 11, Banani"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="mt-1 w-full rounded-lg border border-pine/20 bg-cream px-3 py-2 text-pine"
             />
           </label>
           <button
             type="button"
             onClick={() => void checkAddress()}
             disabled={!addressQuery.trim()}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+            className="rounded-lg border border-pine/30 px-3 py-1.5 text-xs font-semibold text-pine disabled:opacity-50"
           >
             Check address
           </button>
-          {addressResult && <p role="status" className="text-xs text-slate-600">{addressResult}</p>}
+          {addressResult && <p role="status" className="text-xs text-pine/75">{addressResult}</p>}
         </div>
         <TurnstileWidget onToken={setTurnstileToken} />
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-lg bg-brand-600 px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
+          className="w-full rounded-lg bg-pine px-4 py-3 text-sm font-bold text-cream disabled:opacity-50"
         >
           {busy ? "Submitting claim..." : "Submit free business claim"}
         </button>
       </form>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      {result && <p role="status" className="text-sm text-emerald-700">{result}</p>}
+      {result && <p role="status" className="text-sm text-pine">{result}</p>}
     </section>
   );
 }

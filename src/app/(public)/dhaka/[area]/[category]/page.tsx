@@ -64,20 +64,20 @@ export default async function AreaCategoryPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">
+          <p className="text-xs font-semibold uppercase tracking-wide text-pine">
             Dhaka · {area}
           </p>
-          <h1 className="text-2xl font-extrabold capitalize text-slate-900">
+          <h1 className="text-2xl font-extrabold capitalize text-pine">
             {category} in {area}
           </h1>
         </div>
-        <span className="text-xs text-slate-500">{items.length} verified listings</span>
+        <span className="text-xs text-pine/70">{items.length} verified listings</span>
       </div>
 
       <DhakaMapView pins={mapPins} />
 
       {dbOffline && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="rounded-xl border border-lime/70 bg-sage p-4 text-sm text-pine">
           Connect <code>DATABASE_URL</code> and run <code>pnpm db:migrate</code> +{" "}
           <code>scripts/seed-dhaka-osm.py</code> to populate Dhaka listings.
         </div>

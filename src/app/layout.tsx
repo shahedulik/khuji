@@ -17,9 +17,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col antialiased">
+      <body className="min-h-screen flex flex-col bg-cream text-pine antialiased">
         <LanguageProvider>
-          <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+          <header className="sticky top-0 z-30 border-b border-sage bg-cream/95 backdrop-blur">
             <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
               <Link href="/" className="flex items-center gap-2">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 font-bold text-white">
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </header>
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</main>
-          <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+          <footer className="border-t border-sage bg-cream py-6 text-center text-xs text-pine/70">
             <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4">
               <span>KHUJI Verified Trust Engine · Map data © OpenStreetMap contributors (ODbL) · OpenFreeMap</span>
               <nav aria-label="Legal" className="flex gap-3">
